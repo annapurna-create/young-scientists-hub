@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Young Scientists Hub — Demo</title>
+<style>
+  :root{--bg:#f7fafc;--card:#ffffff;--accent:#2563eb;--muted:#6b7280}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#0f172a;background:var(--bg)}
+  header{background:linear-gradient(90deg,#06b6d4,#3b82f6);color:white;padding:18px 16px}
+  .wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+  .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:20px}
+  .nav a{background:rgba(255,255,255,0.12);color:white;padding:8px 12px;border-radius:8px;text-decoration:none}
+  .hero{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+  .small{font-size:13px;color:var(--muted)}
+  .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:#e6f2ff;margin-right:6px;font-size:12px}
+  input[type="text"],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6;margin-top:6px}
+  button.primary{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+  .footer{padding:18px;text-align:center;color:var(--muted);margin-top:24px}
+  .controls{display:flex;gap:8px;align-items:center}
+  .controls > *{flex:1}
+  .update-title{margin:6px 0 0 0;font-size:16px}
+  .muted{color:var(--muted)}
+  .pill{padding:6px 8px;border-radius:999px;background:#f1f5f9;font-size:12px}
+  @media(max-width:640px){.nav{justify-content:space-between}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav" style="align-items:center">
+    <div>
+      <div class="logo">Young Scientists Hub</div>
+      <div class="small">Curated science & archaeology updates • Projects • Quizzes</div>
+    </div>
+    <nav style="margin-left:auto;display:flex;gap:8px">
+      <a href="#home">Home</a>
+      <a href="#updates">Updates</a>
+      <a href="#projects">Projects</a>
+      <a href="#quizzes">Quizzes</a>
+      <a href="#club">Club</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="home" class="hero card">
+    <h2>Welcome, Young Scientist!</h2>
+    <p class="small">Discover the latest science and archaeology updates, try fun projects, and take quizzes to earn badges. Choose your age group and explore.</p>
+
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <input id="globalSearch" type="text" placeholder="Search topics or updates (press Enter)" />
+      <select id="ageQuick" style="width:160px">
+        <option value="">All ages</option>
+        <option>6-10</option>
+        <option>11-14</option>
+        <option>15-18</option>
+      </select>
+      <button class="primary" id="jumpUpdates">Go to Updates</button>
+    </div>
+  </section>
+
+  <section id="updates" style="margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Updates Feed <span class="small muted" id="updatesCount"></span></h3>
+      <div class="small muted">Mock demo — connect live feeds later</div>
+    </div>
+
+    <div class="card" style="margin-top:8px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="q" type="text" placeholder="Search updates..." style="flex:1" />
+        <select id="topicFilter" style="width:160px"><option>All topics</option></select>
+        <select id="ageFilter" style="width:120px"><option>All ages</option><option>6-10</option><option>11-14</option><option>15-18</option></select>
+        <button class="primary" id="clearFilters">Clear</button>
+      </div>
+    </div>
+
+    <div id="feed" class="grid" style="margin-top:12px"></div>
+    <div style="text-align:center;margin-top:12px"><small class="small muted" id="feedMessage">Scroll down to load more</small></div>
+  </section>
+
+  <section id="projects" style="margin-top:28px">
+    <h3>Project Zone</h3>
+    <div class="card">
+      <p class="small">Submit your experiments, models, or archaeology builds. List materials and steps. (Saved locally in this demo.)</p>
+      <form id="projectForm">
+        <input name="name" placeholder="Your name" required />
+        <select name="ageGroup" required>
+          <option>6-10</option><option selected>11-14</option><option>15-18</option>
+        </select>
+        <input name="title" placeholder="Project title" required />
+        <textarea name="desc" placeholder="Short description & steps" required rows="5"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="primary" type="submit">Submit Project</button>
+          <div id="projectMsg" class="small muted" style="align-self:center"></div>
+        </div>
+      </form>
+    </div>
+
+    <div style="margin-top:12px" id="communityProjects" class="grid"></div>
+  </section>
+
+  <section id="quizzes" style="margin-top:28px">
+    <h3>Quizzes</h3>
+    <div class="card" id="quizCard">
+      <h4>Space Basics</h4>
+      <div id="quizArea" class="small"></div>
+      <div style="margin-top:10px"><button class="primary" id="submitQuiz">Submit Quiz</button><span id="quizResult" class="small" style="margin-left:8px"></span></div>
+    </div>
+    <div style="margin-top:12px" class="card small"><strong>Your Badges:</strong><pre id="badgesPre" style="white-space:pre-wrap"></pre></div>
+  </section>
+
+  <section id="club" style="margin-top:28px">
+    <h3>Young Scientist Club</h3>
+    <div class="card">
+      <p class="small">Share ideas, ask questions, and be kind. Posts are saved locally in this demo.</p>
+      <textarea id="clubText" placeholder="Share an idea or ask a question" rows="3"></textarea>
+      <div style="margin-top:8px"><button class="primary" id="postClub">Post</button></div>
+    </div>
+    <div id="clubFeed" style="margin-top:12px"></div>
+  </section>
+
+  <div class="footer">Demo version — expand with a backend, real feeds, and authentication for production.</div>
+
+</main>
+
+<script>
+/* ---------- Mock updates generator ---------- */
+const TOPICS = ["Space","Biology","Physics","Chemistry","Robotics","Archaeology","Environment","Earth Science","Paleontology","AI"];
+function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function sample(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function generateSingle(i){
+  const topic = sample(TOPICS)
+  const age = sample(["6-10","11-14","15-18"])
+  const title = `${topic} discovery #${i}: ${sample(["New fossil found","Exciting experiment","Citizen science win","Tiny robot explores","Ancient pottery discovered"])}`;
+  const summary = `A kid-friendly summary about ${topic.toLowerCase()}. Try a mini activity related to this!`;
+  const date = new Date(Date.now() - randInt(0,1000*60*60*24*365)).toISOString();
+  return {id:'u'+i,title,summary,topic,age,date}
+}
+// Generate N updates (adjust this number if your browser is slow)
+const UPDATE_COUNT = 1000;
+const ALL_UPDATES = Array.from({length:UPDATE_COUNT}, (_,i)=>generateSingle(i+1));
+
+/* ---------- UI references ---------- */
+const feedEl = document.getElementById('feed');
+const qEl = document.getElementById('q');
+const topicFilter = document.getElementById('topicFilter');
+const ageFilter = document.getElementById('ageFilter');
+const updatesCount = document.getElementById('updatesCount');
+const feedMessage = document.getElementById('feedMessage');
+const globalSearch = document.getElementById('globalSearch');
+const ageQuick = document.getElementById('ageQuick');
+const jumpUpdates = document.getElementById('jumpUpdates');
+
+updatesCount.textContent = `(~${UPDATE_COUNT} mock items)`;
+
+/* Populate topic filter */
+(function initTopicFilter(){
+  const set = new Set(ALL_UPDATES.map(u=>u.topic));
+  for(const t of [...set]){ const opt = document.createElement('option'); opt.textContent = t; topicFilter.appendChild(opt); }
+})();
+
+/* ---------- Feed rendering with simple infinite scroll ---------- */
+let visibleCount = 20;
+function getFiltered(){
+  const q = qEl.value.trim().toLowerCase();
+  const t = topicFilter.value;
+  const a = ageFilter.value;
+  return ALL_UPDATES.filter(u=>{
+    if(t!=="All topics" && t!==u.topic) return false;
+    if(a!=="All ages" && a!==u.age) return false;
+    if(q && !(u.title+u.summary+u.topic).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderFeed(){
+  const list = getFiltered().slice(0, visibleCount);
+  feedEl.innerHTML = '';
+  if(list.length===0){ feedEl.innerHTML = '<div class="card small">No updates found</div>'; return; }
+  for(const u of list){
+    const div = document.createElement('article'); div.className='card';
+    div.innerHTML = `<div class="tag">${u.topic}</div>
+      <h4 class="update-title">${u.title}</h4>
+      <div class="small muted">${new Date(u.date).toDateString()} • Age: ${u.age}</div>
+      <p class="small">${u.summary}</p>
+      <button class="primary small" data-id="${u.id}" style="background:#06b6d4;padding:6px 8px;border-radius:8px;border:0;cursor:pointer">Activity & Details</button>
+      <div class="details" style="display:none;margin-top:8px" />
+    `;
+    feedEl.appendChild(div);
+  }
+  feedMessage.textContent = `Showing ${Math.min(visibleCount,getFiltered().length)} of ${getFiltered().length} results`;
+}
+renderFeed();
+
+/* Load more on scroll near bottom */
+window.addEventListener('scroll', ()=>{
+  if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 300){
+    const before = visibleCount;
+    visibleCount = Math.min(visibleCount + 20, ALL_UPDATES.length);
+    if(visibleCount !== before) renderFeed();
+  }
+});
+/* Filter controls */
+[qEl, topicFilter, ageFilter].forEach(el=>el.addEventListener('input', ()=>{ visibleCount = 40; renderFeed(); }));
+document.getElementById('clearFilters').addEventListener('click', ()=>{
+  qEl.value=''; topicFilter.value='All topics'; ageFilter.value='All ages'; visibleCount=40; renderFeed();
+});
+
+/* Decode activity button clicks (event delegation) */
+feedEl.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button[data-id]');
+  if(!btn) return;
+  const art = btn.closest('article');
+  const det = art.querySelector('.details');
+  det.style.display = det.style.display === 'none' ? 'block' : 'none';
+  det.innerHTML = `<div class="small"><strong>Activity idea:</strong> Try a small experiment or observation at home related to ${btn.previousElementSibling.previousElementSibling.textContent.split(':')[0].toLowerCase()}. Always ask an adult for help.</div>`;
+});
+
+/* Quick search navigation from hero */
+globalSearch.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ document.getElementById('q').value = globalSearch.value; location.hash='#updates'; visibleCount=40; renderFeed(); }});
+jumpUpdates.addEventListener('click', ()=>{ document.getElementById('q').value = globalSearch.value; document.getElementById('ageFilter').value = ageQuick.value || 'All ages'; location.hash='#updates'; visibleCount=40; renderFeed(); });
+
+/* ---------- Projects (localStorage) ---------- */
+const projectsKey = 'ys_projects_demo';
+const projectForm = document.getElementById('projectForm');
+const communityProjects = document.getElementById('communityProjects');
+const projectMsg = document.getElementById('projectMsg');
+
+function loadProjects(){ return JSON.parse(localStorage.getItem(projectsKey) || '[]'); }
+function saveProjects(list){ localStorage.setItem(projectsKey, JSON.stringify(list)); }
+function renderProjects(){
+  const list = loadProjects();
+  communityProjects.innerHTML = '';
+  if(list.length===0) { communityProjects.innerHTML = '<div class="card small">No projects yet — be the first!</div>'; return; }
+  for(const p of list){
+    const div = document.createElement('div'); div.className='card';
+    div.innerHTML = `<div class="small">${p.name} • ${p.ageGroup} • ${new Date(p.date).toDateString()}</div><h4 style="margin-top:6px">${p.title}</h4><p class="small">${p.desc}</p><div class="small">Status: ${p.approved? 'Approved' : 'Pending'}</div>`;
+    communityProjects.appendChild(div);
+  }
+}
+projectForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(projectForm).entries());
+  const list = loadProjects();
+  list.unshift({...data, date: new Date().toISOString(), approved:false});
+  saveProjects(list);
+  projectMsg.textContent = 'Project saved locally! Pending moderation.';
+  projectForm.reset();
+  renderProjects();
+});
+renderProjects();
+
+/* ---------- Quiz logic ---------- */
+const quiz = {
+  id: 'space1',
+  title: 'Space Basics',
+  questions: [
+    {q:'Which planet is known as the Red Planet?', opts:['Earth','Mars','Venus','Jupiter'], a:1},
+    {q:'The Sun is a ____?', opts:['Planet','Star','Comet','Asteroid'], a:1},
+    {q:'What do astronauts wear in space?', opts:['Suits','Swimwear','Coats','Pajamas'], a:0}
+  ]
+};
+const quizArea = document.getElementById('quizArea');
+const submitQuiz = document.getElementById('submitQuiz');
+const quizResult = document.getElementById('quizResult');
+function renderQuiz(){
+  quizArea.innerHTML = '';
+  quiz.questions.forEach((qq,i)=>{
+    const div = document.createElement('div'); div.className='card small'; div.style.marginTop='8px';
+    div.innerHTML = `<strong>${i+1}. ${qq.q}</strong>`;
+    const row = document.createElement('div'); row.style.display='flex'; row.style.gap='8px'; row.style.marginTop='6px';
+    qq.opts.forEach((op,j)=>{
+      const b = document.createElement('button'); b.className='small'; b.style.padding='6px 8px'; b.textContent=op;
+      b.addEventListener('click', ()=>{ document.querySelectorAll(`#quizArea button`).forEach(x=>x.style.opacity=1); b.style.opacity=0.6; b.dataset.selected = '1'; b.dataset.q = i; b.dataset.opt = j; });
+      row.appendChild(b);
+    });
+    div.appendChild(row); quizArea.appendChild(div);
+  });
+}
+function loadBadges(){ return JSON.parse(localStorage.getItem('ys_badges_demo')||'{}'); }
+function saveBadges(b){ localStorage.setItem('ys_badges_demo', JSON.stringify(b)); }
+function updateBadgesUI(){ document.getElementById('badgesPre').textContent = JSON.stringify(loadBadges(), null, 2); }
+submitQuiz.addEventListener('click', ()=>{
+  const buttons = Array.from(document.querySelectorAll('#quizArea button')).filter(b=>b.dataset.selected);
+  const answers = {};
+  buttons.forEach(b=>{ answers[ b.dataset.q ] = Number(b.dataset.opt); });
+  let score = 0; quiz.questions.forEach((qq,i)=>{ if(answers[i]===qq.a) score++; });
+  quizResult.textContent = `You scored ${score} / ${quiz.questions.length}`;
+  const badges = loadBadges(); badges[quiz.id] = {score, date: new Date().toISOString()}; saveBadges(badges); updateBadgesUI();
+});
+renderQuiz(); updateBadgesUI();
+
+/* ---------- Club posts (localStorage) ---------- */
+const clubKey = 'ys_club_demo';
+const clubText = document.getElementById('clubText');
+const clubFeed = document.getElementById('clubFeed');
+function loadClub(){ return JSON.parse(localStorage.getItem(clubKey) || '[]'); }
+function saveClub(a){ localStorage.setItem(clubKey, JSON.stringify(a)); }
+function renderClub(){
+  const posts = loadClub();
+  clubFeed.innerHTML = '';
+  for(const p of posts){
+    const d = document.createElement('div'); d.className='card'; d.style.marginBottom='8px';
+    d.innerHTML = `<div class="small">${p.author} • ${new Date(p.date).toLocaleString()}</div><div style="margin-top:6px">${p.text}</div>`;
+    clubFeed.appendChild(d);
+  }
+}
+document.getElementById('postClub').addEventListener('click', ()=>{
+  const t = clubText.value.trim(); if(!t) return;
+  const posts = loadClub(); posts.unshift({id:Date.now(), author:'You', text:t, date:new Date().toISOString()}); saveClub(posts); clubText.value=''; renderClub();
+});
+renderClub();
+
+/* Initial state for filters (friendly defaults) */
+ageFilter.value = 'All ages';
+topicFilter.value = 'All topics';
+
+/* Show full text count in updates header */
+document.getElementById('updatesCount').textContent = `(~${ALL_UPDATES.length} mock items)`;
+
+/* Make Enter in globalSearch jump to updates */
+globalSearch.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ document.getElementById('q').value = globalSearch.value; location.hash = '#updates'; visibleCount = 40; renderFeed(); }});
+
+/* Accessibility: focus jump from nav */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    setTimeout(()=>{ const target = document.querySelector(a.getAttribute('href')); if(target) target.scrollIntoView({behavior:'smooth'}); }, 10);
+  });
+});
+
+/* Initial render call for feed (ensure filters reflected) */
+renderFeed();
+
+</script>
+</body>
+</html>
